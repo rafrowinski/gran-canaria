@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gran Canaria — mapa miejsc</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f1517">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<h1>🌴 Gran Canaria — mapa miejsc</h1>
+<div class="nav"><a href="index.html">📅 Plan</a><a href="wyspa.html" class="here">🗺️ Mapa i miejsca</a></div>
+<p class="sub">Baza: Bungalows Doña Rosa, Playa del Inglés (🏠 na mapie). Dobór pod Was: miasteczko westernowe, instagramowe miejsca (📸), mroczna/pradawna historia (mumie, jaskinie), lokacje filmowe, baśniowa natura, gitary i stary rock, perfumy, seafood, rollercoaster. Najedź/dotknij punkt — zdjęcie i linki (Mapy prowadzą po nazwie, więc nawigacja jest pewna nawet tam, gdzie pinezka jest „≈”).</p>
+
+<div style="display:flex;gap:8px;margin:14px 0 18px">
+  <button id="tb1" class="tabbtn on" onclick="showTab(1)">🏖️ Południe</button>
+  <button id="tb2" class="tabbtn" onclick="showTab(2)">🏔️ Cała wyspa</button>
+</div>
+
+<div id="tab1">
+<div class="fbar"></div>
+<div id="map-sud" class="map"></div>
+<p class="legend"><span class="dot" style="background:#e67f7f"></span>jedzenie &nbsp; <span class="dot" style="background:#7fb4e6"></span>atrakcje &nbsp; <span class="dot" style="background:#a67fe6"></span>sklepy &nbsp; <span class="dot" style="background:#ffd24d"></span>widoki/foto &nbsp; Trasy dni: checkboxy w prawym górnym rogu mapy.</p>
+
+<h2>🤠 Miasteczko westernowe</h2>
+<table>
+<tr><th>Miejsce</th><th>Ocena</th><th>Notatka</th></tr>
+<tr><td><b>Sioux City Park</b> — Barranco del Águila, San Agustín</td><td class="r">4.5 ★ (470 opinii)</td><td class="n">Prawdziwy plan filmowy z 1972 r., na którym kręcono westerny. Dziś pokazy na głównej ulicy (zaklinacz koni, napad na bank z kaskaderami, przepęd bydła), show w saloonie, mini-zoo, przebieranie się za kowboja. Na planie kręcono też nowy film <i>Trinidad</i> z Paz Vegą. <b>Godziny:</b> wt–pt ok. 11:00–14:25, sb–nd 11:00–15:00, <b>poniedziałek zamknięte</b>. Bilet od ~25 €. Autem 15 min (darmowy parking); park ma też własny darmowy bus. Plan: środa 16.12, przyjedźcie na 11:00, żeby złapać pierwszy pokaz.</td></tr>
+</table>
+
+<h2>📸 Instagramowe miejsca na południu</h2>
+<table>
+<tr><th>Miejsce</th><th>Kiedy</th><th>Notatka</th></tr>
+<tr><td><b>Wydmy Maspalomas (Mirador de las Dunas)</b></td><td class="r">zachód / wschód</td><td class="n">10 min pieszo od noclegu. Najlepsze ujęcie z tarasu na końcu Av. Tirajana; po wydmach chodzi się tylko wyznaczonymi ścieżkami (rezerwat).</td></tr>
+<tr><td><b>Faro de Maspalomas + Charca</b></td><td class="r">zachód</td><td class="n">55-metrowa latarnia z XIX w. przy samej plaży, obok laguna Charca. Deptakiem dalej do Meloneras na kolację.</td></tr>
+<tr><td><b>Puerto de Mogán</b></td><td class="r">rano</td><td class="n">„Mała Wenecja”: kanały, mostki, bugenwille. W piątek rano targ. Przyjedźcie wcześnie — parkingi szybko się zapełniają.</td></tr>
+<tr><td><b>Los Azulejos de Veneguera</b></td><td class="r">w południe</td><td class="n">„Tęczowe skały” — turkusowe i ochrowe zbocza przy GC-200. Zdjęcie z zatoczki przy drodze.</td></tr>
+<tr><td><b>Mirador Astronómico Degollada de las Yeguas</b></td><td class="r">rano</td><td class="n">15 min od Maspalomas, widok w głąb doliny Fataga — pierwszy przystanek dnia w górach.</td></tr>
+</table>
+
+<h2>🎸 Pod Wasze zainteresowania — południe</h2>
+<table>
+<tr><th>Miejsce</th><th>Ocena</th><th>Notatka</th></tr>
+<tr><td><b>Holiday World Maspalomas</b></td><td class="r">od ~17 €</td><td class="n">🎢 Zamiennik szkockich coasterów: rollercoaster, diabelski młyn 26 m, Sky Drop, a do tego kręgle i karaoke (m.in. pokój w stylu lat 80.). Otwarte śr/czw/nd 16:00–23:00, pt–sb do 23:30, <b>pn–wt zamknięte</b>. Wieczorem pięknie podświetlone.</td></tr>
+<tr><td><b>Hard Rock Cafe Gran Canaria</b></td><td class="r">~9 min pieszo</td><td class="n">Gitary i pamiątki rockowe na ścianach — luźny wieczór blisko noclegu.</td></tr>
+<tr><td><b>Cofradía de Pescadores (Arguineguín)</b></td><td class="r">Gastroranking 7.8/10 ★</td><td class="n">🐟 Restauracja spółdzielni rybaków przy porcie: ryba prosto z łodzi, zupy, lapas (skałoczepy) w mojo verde. Bez udawania, porcje bywają małe, ceny uczciwe. <b>Poniedziałek zamknięte.</b></td></tr>
+<tr><td><b>Yumbo Centrum</b></td><td class="r">—</td><td class="n">Kultowe centrum handlowe Playa del Inglés, 10 min pieszo; wieczorem robi się imprezowo.</td></tr>
+<tr><td><b>Playa de Amadores</b></td><td class="r">—</td><td class="n">Spokojna turkusowa zatoka między Arguineguín a Mogán — dobry przystanek na kąpiel w dniu zachodnim.</td></tr>
+</table>
+</div>
+
+<div id="tab2" style="display:none">
+<div class="fbar"></div>
+<div id="map-isla" class="map"></div>
+<p class="legend"><span class="dot" style="background:#e67f7f"></span>jedzenie &nbsp; <span class="dot" style="background:#7fb4e6"></span>atrakcje &nbsp; <span class="dot" style="background:#a67fe6"></span>sklepy &nbsp; <span class="dot" style="background:#7fe6a5"></span>historia &nbsp; <span class="dot" style="background:#ffd24d"></span>widoki/foto &nbsp; <span class="dot" style="background:#111;border:1px solid #777"></span>trasy piesze</p>
+
+<div class="warn">⚠️ <b>Roque Nublo:</b> wstęp na szlak 9:00–17:00 tylko z bezpłatną rezerwacją (kod QR); bez niej mandat 150–600 €. Dawny parking w Degollada de La Goleta zlikwidowano — dojazd wg instrukcji na stronie rezerwacji (wahadłowe guagui / wyznaczone parkingi). Zarezerwujcie na 17.12.</div>
+
+<h2>📸 Instagramowe miejsca — góry i reszta wyspy</h2>
+<table>
+<tr><th>Miejsce</th><th>Kiedy</th><th>Notatka</th></tr>
+<tr><td><b>Roque Nublo</b></td><td class="r">rezerwacja!</td><td class="n">80-metrowa skała, symbol wyspy, na ~1800 m. Szlak ~1,5 km w jedną stronę.</td></tr>
+<tr><td><b>Pico de las Nieves</b></td><td class="r">zachód</td><td class="n">Najwyższy punkt (1949 m), auto pod sam szczyt. Widok na Nublo i — przy dobrej pogodzie — Teide na Teneryfie. Obok skalne okno Ventana del Nublo. W grudniu na górze bywa kilka stopni: kurtka!</td></tr>
+<tr><td><b>La Cesta (Tejeda)</b></td><td class="r">dzień</td><td class="n">Wiklinowy „koszyk” na punkcie widokowym, w który wpisuje się Roque Bentayga.</td></tr>
+<tr><td><b>Mirador de Unamuno (Artenara)</b></td><td class="r">dzień</td><td class="n">Posąg Unamuno nad przepaścią, widok na Bentaygę; Artenara to wioska z domami w jaskiniach.</td></tr>
+<tr><td><b>Barranco de las Vacas</b></td><td class="r">rano (przed tłumem)</td><td class="n">Krótki (ok. 100 m) kanion z falujących warstw skały — „kanaryjski Antelope Canyon”. Parking przy GC-550.</td></tr>
+<tr><td><b>Arucas — kościół San Juan Bautista</b></td><td class="r">dzień</td><td class="n">Neogotycka „katedra” z ciemnego kamienia wulkanicznego.</td></tr>
+<tr><td><b>Firgas — Paseo de Canarias</b></td><td class="r">dzień</td><td class="n">Deptak z kaskadą wody i kafelkowymi mapami wysp.</td></tr>
+<tr><td><b>Mirador del Balcón</b></td><td class="r">popołudnie</td><td class="n">Balkon nad klifami zachodniego wybrzeża („Ogon Smoka”). Kawałek dalej Puerto de La Aldea z tunelem w skale.</td></tr>
+<tr><td><b>Casa de Colón</b></td><td class="r">rano</td><td class="n">Dziedziniec z drewnianymi balkonami w Vegueta — muzeum wypraw Kolumba.</td></tr>
+</table>
+
+<h2>💀 Mroczna i pradawna historia</h2>
+<table>
+<tr><th>Miejsce</th><th>Ocena</th><th>Notatka</th></tr>
+<tr><td><b>El Museo Canario</b> — Vegueta</td><td class="r">must see</td><td class="n">Sala mumii i ściana setek czaszek dawnych Kanaryjczyków; klimat XIX-wiecznego laboratorium. Bez lampy błyskowej. Muzea w Vegueta mają w Wigilię i Boże Narodzenie zamknięte.</td></tr>
+<tr><td><b>Cenobio de Valerón</b></td><td class="r">mała opłata</td><td class="n">Przedhiszpański spichlerz: kilkaset komór wykutych w klifie pod skalnym nawisem. Zwiedzanie ok. godziny, karta OK.</td></tr>
+<tr><td><b>Cueva Pintada (Gáldar)</b></td><td class="r">—</td><td class="n">Jaskinia z geometrycznymi malowidłami pierwotnych mieszkańców i wioska archeologiczna. Wejścia o określonych godzinach — sprawdźcie dni otwarcia przed 20.12.</td></tr>
+<tr><td><b>Barranco de Guayadeque</b></td><td class="r">—</td><td class="n">Wąwóz z domami, kapliczką i restauracjami w jaskiniach; dawne miejsce pochówków Kanaryjczyków. Obiad w grocie 24.12 (zarezerwujcie, bo w Wigilię wcześniej zamykają).</td></tr>
+<tr><td><b>Destilería Arehucas (Arucas)</b></td><td class="r">—</td><td class="n">🥃 Rumowy odpowiednik szkockiej whisky: stara destylarnia z beczkami podpisanymi przez sławy, degustacja. W weekendy zwykle zamknięta — sprawdźcie godziny.</td></tr>
+</table>
+
+<h2>🎬 Lokacje filmowe</h2>
+<table>
+<tr><th>Miejsce</th><th>Film</th><th>Notatka</th></tr>
+<tr><td><b>Las Canteras</b> + La Isleta</td><td class="r">Moby Dick (1956)</td><td class="n">Ekipa Johna Hustona z Gregorym Peckiem kręciła tu przez 5 tygodni — 20–25 min filmu, w tym finałowe polowanie na wieloryba. Miasto ma szlak po miejscach zdjęć (biuro turystyczne). Wieczorny spacer deptakiem o zachodzie. Uwaga: słynna szopka z piasku w 2026 r. jest odwołana.</td></tr>
+<tr><td><b>Sioux City Park</b></td><td class="r">westerny, Trinidad</td><td class="n">Patrz zakładka Południe.</td></tr>
+</table>
+
+<h2>🌸🎸 Perfumy, gitary, zakupy</h2>
+<table>
+<tr><th>Miejsce</th><th>Ocena</th><th>Notatka</th></tr>
+<tr><td><b>Casa del Perfume Canario (Teror)</b></td><td class="r">„top choice” Lonely Planet (filia w Vegueta)</td><td class="n">Manufaktura perfum z kanaryjskich nut (np. sosna kanaryjska); obsługa opowiada historię każdego zapachu. Druga filia w Vegueta, tuż przy Casa de Colón — jeśli nie zdążycie w Teror.</td></tr>
+<tr><td><b>Calle Mayor de Triana</b></td><td class="r">—</td><td class="n">Deptak w Las Palmas z mnóstwem perfumerii — perfumy na Kanarach są tanie dzięki niskim podatkom (taniej niż w duty-free).</td></tr>
+<tr><td><b>Muslands</b> — sklep muzyczny, Las Palmas</td><td class="r">—</td><td class="n">Gitary (Fender, akustyki) i <b>timple</b> — kanaryjska 5-strunowa „ukulele”; fajna pamiątka dla gitarzysty. Adres: <a href="https://www.google.com/maps/search/?api=1&query=Muslands+Las+Palmas+de+Gran+Canaria" target="_blank">Mapy ↗</a> (sprawdźcie, czy nadal działa).</td></tr>
+<tr><td><b>Parque Santa Catalina — targ świąteczny</b></td><td class="r">🎄</td><td class="n">Mercado Navideño: stragany, lodowisko, karuzele — od początku grudnia do 5 stycznia.</td></tr>
+<tr><td><b>Teror — Basílica del Pino</b></td><td class="r">🎄 Navidad de Cuento</td><td class="n">Najładniejsze kolonialne miasteczko (drewniane balkony), świąteczny program do połowy stycznia; w niedzielę targ z kiełbasą chorizo de Teror.</td></tr>
+</table>
+
+<h2>🐟 Jedzenie</h2>
+<table>
+<tr><th>Miejsce</th><th>Ocena</th><th>Notatka</th></tr>
+<tr><td><b>Cofradía de Pescadores Taliarte</b></td><td class="r">nr 1 wg Local Guide GC</td><td class="n">Ryby i owoce morza z gabloty — smażony „gallo” albo grillowany cherne; obok naturalny basen.</td></tr>
+<tr><td><b>Puerto de las Nieves (Agaete)</b></td><td class="r">—</td><td class="n">Knajpki przy molo z rybą z porannego połowu; po Charco Azul.</td></tr>
+<tr><td><b>Mercado del Puerto</b></td><td class="r">—</td><td class="n">Hala targowa z barami tapas, blisko Las Canteras.</td></tr>
+<tr><td><b>Mercado de Vegueta</b></td><td class="r">—</td><td class="n">Najstarszy targ miasta — owoce tropikalne, sery, przekąski.</td></tr>
+</table>
+
+<h2>🥾 Baśniowa natura</h2>
+<table>
+<tr><th>Miejsce</th><th>Trudność</th><th>Notatka</th></tr>
+<tr><td><b>Charco Azul (El Risco)</b></td><td class="r">łatwa, ~3 km, ~1 h</td><td class="n">Wodospad i niebieskie oczko wodne w wąwozie; woda płynie przez większość roku (najwięcej po deszczach).</td></tr>
+<tr><td><b>Tamadaba — las brodatych sosen</b></td><td class="r">łatwa pętla / długi trawers</td><td class="n">Wilgotny las sosny kanaryjskiej obrośniętej porostami — często we mgle, jak z baśni. Krótka pętla od Casa Forestal.</td></tr>
+<tr><td><b>Caldera de Bandama</b></td><td class="r">łatwa/średnia</td><td class="n">Krater ~1 km średnicy: na Pico de Bandama wjedziecie autem, do dna prowadzi szlak.</td></tr>
+<tr><td><b>Presa de Soria</b></td><td class="r">auto</td><td class="n">Największa zapora wyspy w dzikim wąwozie — widokowy objazd, jeśli zostanie wolny dzień.</td></tr>
+</table>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="engine.js"></script>
+<script>
+const WIKI = {
+"Roque Nublo":"Roque_Nublo",
+"Pico de las Nieves":"Pico_de_las_Nieves",
+"Tejeda":"Tejeda",
+"Teror — Basílica del Pino":"Teror",
+"Arucas — kościół San Juan Bautista":"Arucas",
+"Firgas — Paseo de Canarias":"Firgas",
+"Cenobio de Valerón":"Cenobio_de_Valerón",
+"Puerto de las Nieves (Agaete)":"Agaete",
+"Casa de Colón":"Casa_de_Colón",
+"El Museo Canario":"Museo_Canario",
+"Caldera de Bandama":"Caldera_de_Bandama",
+"Agüimes — stare miasto":"Agüimes",
+"Puerto de Mogán":"Puerto_de_Mogán",
+"Playa del Inglés":"Playa_del_Inglés",
+"Mogán (wioska)":"Mogán",
+"Vegueta — Catedral de Santa Ana":"Vegueta",
+"Mirador de Unamuno (Artenara)":"Artenara",
+"Wydmy Maspalomas (Mirador de las Dunas)":"Maspalomas"
+};
+window.SITE = { defreg:'Gran Canaria', wiki: WIKI, ig: {}, modes:[
+  {id:'ig', label:'📸 tylko instagramowe', re:'📸'},
+  {id:'west', label:'🤠 western i film', re:'western|film|moby|kowboj|🤠'}
+]};
+
+// ===== MAPA 1: POŁUDNIE =====
+const m1 = regMap(L.map('map-sud').setView([27.775,-15.63], 11));
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(m1);
+const home = L.divIcon({className:'', html:'<div style="font-size:24px;line-height:24px">🏠</div>', iconSize:[24,24], iconAnchor:[12,12]});
+L.marker([27.75099,-15.57363],{icon:home, zIndexOffset:2000}).addTo(m1).bindPopup('<b>Bungalows Doña Rosa</b><br>Av. de Alemania 23, Playa del Inglés<br>check-in 14:30 · check-out 11:30<br>plaża 8 min, wydmy 10 min pieszo<br><a href="https://www.google.com/maps/search/?api=1&query=Bungalows+Do%C3%B1a+Rosa+Playa+del+Ingles" target="_blank" style="color:#7fe6a5">Mapy ↗</a>');
+[
+ ['Wydmy Maspalomas (Mirador de las Dunas)',27.7475,-15.5705,'📸 widok na wydmy z tarasu na końcu Av. Tirajana — 10 min pieszo od noclegu; zachód/wschód; tylko oznaczone ścieżki (rezerwat)','view'],
+ ['Faro de Maspalomas + Charca',27.7357,-15.5990,'📸 55-metrowa latarnia z XIX w. + laguna Charca; zachód słońca, deptakiem do Meloneras','view'],
+ ['Playa del Inglés',27.7495,-15.5630,'Wasza plaża — 8 min pieszo, ciągnie się aż do wydm','attr'],
+ ['Sioux City Park',27.7851,-15.5368,'🤠 miasteczko westernowe — plan filmowy z 1972; pokazy kowbojskie, napad na bank, saloon; wt–pt 11:00–14:25, sb–nd 11:00–15:00, pn zamknięte; od ~25 €; 4.5 ★ (470 opinii); kręcono tu też film „Trinidad” 📸','attr'],
+ ['Holiday World Maspalomas',27.7636,-15.5822,'🎢 rollercoaster, diabelski młyn 26 m, Sky Drop, kręgle, karaoke; śr/czw/nd 16–23, pt–sb 16–23:30, pn–wt zamknięte; od ~17 €','attr'],
+ ['Hard Rock Cafe Gran Canaria',27.7555,-15.5710,'🎸 gitary i pamiątki rockowe; ~9 min pieszo od noclegu (pinezka ≈)','food'],
+ ['Yumbo Centrum',27.7577,-15.5747,'kultowe centrum handlowe, ~10 min pieszo; wieczorem imprezowo','shop'],
+ ['Cofradía de Pescadores (Arguineguín)',27.7575,-15.6810,'🐟 ryba prosto z łodzi przy porcie, lapas w mojo; pn zamknięte; Gastroranking 7.8/10 ★','food'],
+ ['Puerto de Mogán',27.8160,-15.7640,'📸 „Mała Wenecja”: kanały, mostki, bugenwille; w piątek rano targ; przyjedźcie wcześnie (parking)','view'],
+ ['Los Azulejos de Veneguera',27.8643,-15.7330,'📸 „tęczowe skały” przy GC-200 — zdjęcie z zatoczki (pinezka ≈)','view'],
+ ['Mirador Astronómico Degollada de las Yeguas',27.8098,-15.5772,'📸 15 min od Maspalomas, widok na dolinę Fataga','view'],
+ ['Fataga',27.8490,-15.5780,'biała wioska wśród palm — kawa po drodze w góry','attr'],
+ ['Playa de Amadores',27.7895,-15.7235,'spokojna turkusowa zatoka — kąpiel w dniu zachodnim','attr'],
+ ['Mogán (wioska)',27.8830,-15.7225,'stare miasteczko w górze doliny, wiatrak — po drodze na Azulejos','attr']
+].forEach(p => mk(m1, p[1], p[2], p[0], p[3], p[4], null, null, 'Gran Canaria'));
+
+// ===== MAPA 2: CAŁA WYSPA =====
+const m2 = regMap(L.map('map-isla').setView([27.96,-15.60], 10));
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(m2);
+L.marker([27.75099,-15.57363],{icon:home, zIndexOffset:2000}).addTo(m2).bindPopup('<b>Bungalows Doña Rosa</b> — baza');
+[
+ ['Roque Nublo',27.9706,-15.6125,'📸 80-metrowa skała-symbol (~1800 m); REZERWACJA 9–17 obowiązkowa (mandat 150–600 €); parking w Degollada de La Goleta zlikwidowany','view'],
+ ['Pico de las Nieves',27.9608,-15.5719,'📸 najwyższy punkt (1949 m), auto pod szczyt; Ventana del Nublo obok; zachód słońca; zimno — kurtka!','view'],
+ ['Degollada de Becerra',27.9787,-15.6005,'📸 widok na kalderę Tejedy, Nublo i Bentaygę','view'],
+ ['Tejeda',27.9950,-15.6150,'wioska z widokiem na Bentaygę; ciastka migdałowe','attr'],
+ ['La Cesta (Tejeda)',28.0040,-15.6390,'📸 wiklinowy „koszyk” obramowujący Roque Bentayga (pinezka ≈)','view'],
+ ['Cruz de Tejeda',28.0060,-15.5995,'przełęcz w środku wyspy: kramy, kawiarnie, widoki','view'],
+ ['Mirador de Unamuno (Artenara)',28.0205,-15.6475,'📸 posąg Unamuno nad przepaścią, widok na Bentaygę; domy w jaskiniach','view'],
+ ['Teror — Basílica del Pino',28.0603,-15.5480,'kolonialne miasteczko z balkonami; 🎄 Navidad de Cuento; w niedzielę targ','hist'],
+ ['Casa del Perfume Canario (Teror)',28.0598,-15.5475,'🌸 manufaktura perfum z kanaryjskich nut; druga filia w Vegueta przy Casa de Colón (pinezka ≈)','shop'],
+ ['Arucas — kościół San Juan Bautista',28.1192,-15.5230,'📸 neogotycka „katedra” z kamienia wulkanicznego','view'],
+ ['Destilería Arehucas (Arucas)',28.1218,-15.5265,'🥃 stara destylarnia rumu, degustacja; w weekend zwykle zamknięte (pinezka ≈)','hist'],
+ ['Firgas — Paseo de Canarias',28.1080,-15.5620,'📸 deptak z kaskadą i kafelkowymi mapami wysp','view'],
+ ['Cenobio de Valerón',28.1395,-15.5960,'🦴 przedhiszpański spichlerz — setki komór w klifie; ~1 h, mała opłata','hist'],
+ ['Cueva Pintada (Gáldar)',28.1445,-15.6545,'malowana jaskinia + wioska archeologiczna; wejścia o godzinach — sprawdź dni otwarcia','hist'],
+ ['Puerto de las Nieves (Agaete)',28.0975,-15.7140,'📸 port, czarna plaża, klify; ryba w knajpkach przy molo','food'],
+ ['Charco Azul (El Risco)',28.0555,-15.7560,'baśniowy wodospad i niebieskie oczko; łatwy szlak ~3 km (pinezka ≈)','hike'],
+ ['Tamadaba — las brodatych sosen',28.0530,-15.6930,'baśniowy las sosen z porostami, często we mgle; pętla od Casa Forestal (pinezka ≈)','hike'],
+ ['Mirador del Balcón',28.0128,-15.8103,'📸 balkon nad klifami zachodniego wybrzeża („Ogon Smoka”)','view'],
+ ['Puerto de La Aldea',27.9910,-15.8250,'📸 tunel pieszy w skale między dwiema plażami (pinezka ≈)','view'],
+ ['Vegueta — Catedral de Santa Ana',28.1009,-15.4150,'stare miasto Las Palmas; winda na wieżę katedry','hist'],
+ ['Casa de Colón',28.1018,-15.4155,'📸 dziedziniec z balkonami, muzeum Kolumba','hist'],
+ ['El Museo Canario',28.1003,-15.4142,'💀 sala mumii i ściana czaszek dawnych Kanaryjczyków (bez flesza)','hist'],
+ ['Mercado de Vegueta',28.1015,-15.4135,'najstarszy targ miasta','food'],
+ ['Calle Mayor de Triana',28.1060,-15.4170,'deptak z perfumeriami (niskie podatki), w okolicy sklep muzyczny Muslands','shop'],
+ ['Parque Santa Catalina — targ świąteczny',28.1405,-15.4300,'🎄 Mercado Navideño: stragany, lodowisko, karuzele','shop'],
+ ['Mercado del Puerto',28.1416,-15.4310,'hala z barami tapas','food'],
+ ['Las Canteras',28.1400,-15.4370,'📸 miejska plaża; kręcono tu „Moby Dicka” (1956) — film; zachód słońca na deptaku','attr'],
+ ['Caldera de Bandama',28.0350,-15.4590,'krater ~1 km; Pico de Bandama autem albo szlak na dno','hike'],
+ ['Barranco de las Vacas',27.9375,-15.4855,'📸 100-metrowy kanion falujących skał; parking przy GC-550 (pinezka ≈)','view'],
+ ['Agüimes — stare miasto',27.9055,-15.4460,'brązowe rzeźby w uliczkach (wielbłąd, osioł, ławka zakochanych)','attr'],
+ ['Barranco de Guayadeque',27.9310,-15.5040,'🦴 wąwóz z restauracjami w jaskiniach — obiad w grocie (pinezka ≈)','food'],
+ ['Cofradía de Pescadores Taliarte',27.9930,-15.3700,'🐟 wg Local Guide GC najlepsza ryba na wyspie; obok naturalny basen','food'],
+ ['Presa de Soria',27.9095,-15.6835,'największa zapora wyspy w dzikim wąwozie (pinezka ≈)','view'],
+ ['Sioux City Park',27.7851,-15.5368,'🤠 miasteczko westernowe — szczegóły w zakładce Południe','attr']
+].forEach(p => mk(m2, p[1], p[2], p[0], p[3], p[4], null, null, 'Gran Canaria'));
+
+// ===== TRASY DZIENNE =====
+const d15 = stops(m1, [
+ [27.7475,-15.5705,'Mirador de las Dunas','10 min pieszo od noclegu; spacer brzegiem wydm/plaży na zachód','Maspalomas'],
+ [27.7380,-15.5850,'Przez wydmy do plaży','wyznaczoną ścieżką (lub plażą) — ok. 3 km'],
+ [27.7357,-15.5990,'Faro de Maspalomas','zachód słońca ok. 18:10'],
+ [27.7400,-15.6040,'Kolacja w Meloneras','deptak Boulevard Faro; powrót taksówką/autobusem albo pieszo']
+], 'd0', 'Gran Canaria').addTo(m1);
+const d16 = stops(m1, [
+ [27.7851,-15.5368,'Sioux City Park','11:00 pierwszy pokaz; zostańcie do ~14:25'],
+ [27.7555,-15.5710,'Lunch / odpoczynek','np. Hard Rock Cafe albo basen w Doña Rosie'],
+ [27.7636,-15.5822,'Holiday World','od 16:00 do wieczora — coaster po zmroku']
+], 'd1', 'Gran Canaria').addTo(m1);
+const d18 = stops(m1, [
+ [27.8160,-15.7640,'Puerto de Mogán','piątkowy targ rano + kanały','Puerto_de_Mogán'],
+ [27.8830,-15.7225,'Mogán (wioska)','krótki przystanek','Mogán'],
+ [27.8643,-15.7330,'Los Azulejos de Veneguera','tęczowe skały przy GC-200'],
+ [28.0128,-15.8103,'Mirador del Balcón (opcja)','+40 min serpentyn w jedną stronę — jeśli macie siłę'],
+ [27.7895,-15.7235,'Playa de Amadores','kąpiel w drodze powrotnej'],
+ [27.7575,-15.6810,'Cofradía de Pescadores (Arguineguín)','późny obiad / kolacja o zachodzie','Arguineguín']
+], 'd3a', 'Gran Canaria');
+const d17 = stops(m2, [
+ [27.8098,-15.5772,'Degollada de las Yeguas','widok na dolinę Fataga'],
+ [27.8490,-15.5780,'Fataga','kawa'],
+ [27.9608,-15.5719,'Pico de las Nieves','najwyższy punkt + Ventana del Nublo','Pico_de_las_Nieves'],
+ [27.9706,-15.6125,'Roque Nublo','REZERWACJA na wybraną godzinę!','Roque_Nublo'],
+ [27.9787,-15.6005,'Degollada de Becerra','widok na kalderę'],
+ [27.9950,-15.6150,'Tejeda','obiad + ciastka migdałowe','Tejeda'],
+ [28.0040,-15.6390,'La Cesta','koszyk z widokiem na Bentaygę'],
+ [28.0060,-15.5995,'Cruz de Tejeda','powrót przez San Bartolomé (GC-60) przed zmrokiem']
+], 'd2', 'Gran Canaria').addTo(m2);
+const d20 = stops(m2, [
+ [28.0603,-15.5480,'Teror','niedzielny targ, bazylika, Casa del Perfume Canario','Teror'],
+ [28.1080,-15.5620,'Firgas','Paseo de Canarias','Firgas'],
+ [28.1192,-15.5230,'Arucas','kościół z wulkanicznego kamienia','Arucas'],
+ [28.1395,-15.5960,'Cenobio de Valerón','spichlerz w klifie','Cenobio_de_Valerón'],
+ [28.1445,-15.6545,'Cueva Pintada (Gáldar)','sprawdź, czy otwarte w niedzielę; inaczej przenieś na 23.12']
+], 'd4', 'Gran Canaria');
+const d22 = stops(m2, [
+ [28.1009,-15.4150,'Catedral de Santa Ana','winda na wieżę','Vegueta'],
+ [28.1003,-15.4142,'El Museo Canario','mumie i czaszki','Museo_Canario'],
+ [28.1018,-15.4155,'Casa de Colón','+ filia Casa del Perfume Canario obok','Casa_de_Colón'],
+ [28.1015,-15.4135,'Mercado de Vegueta','przekąska'],
+ [28.1060,-15.4170,'Triana','perfumerie + Muslands (gitary, timple)'],
+ [28.1416,-15.4310,'Mercado del Puerto','tapas'],
+ [28.1405,-15.4300,'Targ świąteczny Santa Catalina','🎄'],
+ [28.1400,-15.4370,'Las Canteras','zachód słońca; miejsca „Moby Dicka”']
+], 'd5', 'Gran Canaria');
+const d23 = stops(m2, [
+ [28.0555,-15.7560,'Charco Azul','start w El Risco, ~1 h'],
+ [28.0975,-15.7140,'Puerto de las Nieves','obiad z rybą','Agaete'],
+ [28.0530,-15.6930,'Tamadaba','brodate sosny; powrót przez Artenarę/Tejedę albo autostradą']
+], 'd6', 'Gran Canaria');
+const d24 = stops(m2, [
+ [27.9375,-15.4855,'Barranco de las Vacas','rano, zanim przyjdą tłumy'],
+ [27.9055,-15.4460,'Agüimes','rzeźby w uliczkach','Agüimes'],
+ [27.9310,-15.5040,'Guayadeque','obiad w jaskini (rezerwacja; w Wigilię krócej)'],
+ [27.75099,-15.57363,'Doña Rosa','Wigilia 🎄']
+], 'd7', 'Gran Canaria');
+
+L.control.layers(null, {
+ '<span style="color:#ff8fb1">&#11044;</span> 15.12 (wt) — wydmy i latarnia': d15,
+ '<span style="color:#ffb400">&#11044;</span> 16.12 (śr) — western + coaster': d16,
+ '<span style="color:#4da6ff">&#11044;</span> 18.12 (pt) — Mogán i zachód': d18
+}, {collapsed:false, position:'topright'}).addTo(m1);
+L.control.layers(null, {
+ '<span style="color:#00c46a">&#11044;</span> 17.12 (czw) — góry i Nublo': d17,
+ '<span style="color:#ff6b4a">&#11044;</span> 20.12 (nd) — północ': d20,
+ '<span style="color:#3ad4d4">&#11044;</span> 22.12 (wt) — Las Palmas': d22,
+ '<span style="color:#b6e35a">&#11044;</span> 23.12 (śr) — Agaete': d23,
+ '<span style="color:#ffffff">&#11044;</span> 24.12 (czw) — kaniony + Wigilia': d24
+}, {collapsed:true, position:'topright'}).addTo(m2);
+
+SITE_INIT();
+</script>
+</div>
+</body>
+</html>
