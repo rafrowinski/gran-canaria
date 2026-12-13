@@ -26,3 +26,8 @@ m2: 17.12 góry/Nublo (d2), 20.12 północ (d4), 22.12 Las Palmas (d5), 23.12 Ag
 - Tytuły Wikipedii też niezweryfikowane REST-em (silnik i tak spada do Commons search/geosearch).
 - Committy po polsku; użytkownik sam robi `git push` (GitHub Pages, repo `gran-canaria`).
 - Zainteresowania do doboru miejsc: western, instagramowe miejsca, mroczna/pradawna historia, lokacje filmowe, baśniowa natura, gitary/stary rock, perfumy, seafood, coastery.
+
+## Restauracje i trasy (13.12)
+
+- Restauracje: top TripAdvisor (stan z października 2026) + Google Places (oceny i współrzędne z Google, grudzień 2026). Kategoria `food`, opis zaczyna się od „TA x.x ★ · G x.x”. Dni zamknięcia sprawdzone pod dni planu.
+- Trasy: top 12 z komoot discover (lista czytana przez Chrome użytkownika; komoot blokuje WebFetch). Kategoria `hike`, starty przybliżone („pinezka ≈”).
