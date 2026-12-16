@@ -31,3 +31,6 @@ m2: 17.12 góry/Nublo (d2), 20.12 północ (d4), 22.12 Las Palmas (d5), 23.12 Ag
 
 - Restauracje: top TripAdvisor (stan z października 2026) + Google Places (oceny i współrzędne z Google, grudzień 2026). Kategoria `food`, opis zaczyna się od „TA x.x ★ · G x.x”. Dni zamknięcia sprawdzone pod dni planu.
 - Trasy: top 12 z komoot discover (lista czytana przez Chrome użytkownika; komoot blokuje WebFetch). Kategoria `hike`, starty przybliżone („pinezka ≈”).
+- 16.12 dodane: 3 knajpy koło domku (La Perla Negra, Shortys, Rías Bajas) i 11 na północy (Arucas, Firgas, Gáldar, Sardina, Agaete, Las Palmas) — godziny z Google sprawdzone pod 20, 22 i 23.12.
+- 16.12 dodane też 6 knajp w północnej części Playa del Inglés / San Fernando / Sonnenland (KAtares, La Tasquita Canaria, El Rinconcito Andaluz, Abrasa Grill, DeTapeo!, Tapico).
+- Z knajp dodanych 16.12 pinezki na mapie mają tylko te z ponad 500 opiniami Google; pozostałe 7 jest tylko w tabelach.
